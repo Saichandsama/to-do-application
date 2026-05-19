@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow Pro</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="mobile-menu"
+         onclick="toggleSidebar()">
+
+        ☰
+
+    </div>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar"
+           id="sidebar">
+
+        <h2>TaskFlow</h2>
+
+        <ul>
+
+            <li onclick="filterCategory('All')">
+                📋 All Tasks
+            </li>
+
+            <li onclick="filterCategory('Work')">
+                💼 Work
+            </li>
+
+            <li onclick="filterCategory('Study')">
+                📚 Study
+            </li>
+
+            <li onclick="filterCategory('Personal')">
+                🏠 Personal
+            </li>
+
+        </ul>
+
+        <button onclick="toggleDarkMode()"
+                class="dark-btn">
+
+            🌙 Dark Mode
+
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header>
+
+            <h1>Dashboard</h1>
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <h3 id="totalTasks">0</h3>
+
+                    <p>Total Tasks</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3 id="completedTasks">0</h3>
+
+                    <p>Completed</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3 id="pendingTasks">0</h3>
+
+                    <p>Pending</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTROLS -->
+        <section class="controls">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search tasks..."
+                   onkeyup="searchTasks()">
+
+            <input type="date"
+                   id="calendarFilter"
+                   onchange="filterByDate()">
+
+        </section>
+
+
+        <!-- TASK FORM -->
+        <section class="task-form">
+
+            <input type="text"
+                   id="taskInput"
+                   placeholder="Enter task">
+
+            <input type="datetime-local"
+                   id="taskDate">
+
+            <select id="category">
+
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+
+            </select>
+
+            <select id="priority">
+
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+
+            </select>
+
+            <button onclick="addTask()">
+                Add Task
+            </button>
+
+        </section>
+
+
+        <!-- TASKS -->
+        <section id="taskContainer"
+                 class="task-container">
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
